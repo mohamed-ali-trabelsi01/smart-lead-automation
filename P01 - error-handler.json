@@ -1,0 +1,54 @@
+{
+  "name": "P01 - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c0c53ebf-eab0-4480-8475-f4085446ab1a",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "admin@example.com",
+        "subject": "=⚠️ Workflow-Fehler: {{ $json.workflow.name }}",
+        "emailType": "text",
+        "message": "=ACHTUNG: Ein Workflow-Fehler ist aufgetreten.\n\nWorkflow: {{ $json.workflow.name }}\nNode: {{ $json.execution?.lastNodeExecuted ?? 'Trigger' }}\nFehler: {{ $json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'Unbekannter Fehler' }}\nExecution ID: {{ $json.execution?.id ?? 'N/A' }}\nDetails: {{ $json.execution?.url ?? 'N/A' }}\n\nBitte überprüfen Sie den Workflow.\n\nSmart Lead Automation Error Monitoring",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3414b544-c1f7-4e26-afe8-8eebe09e371a",
+      "name": "Send a message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
